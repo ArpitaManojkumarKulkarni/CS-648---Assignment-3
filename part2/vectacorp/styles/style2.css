@@ -1,0 +1,187 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1em;
+  line-height: 2em;
+
+  width: 960px;        /* moved from inline style */
+  margin: 0 0 0 20px;  /* only left margin of 20px, top/right/bottom removed */
+}
+
+/* MAIN NAV: the first UL after the banner */
+body > ul:first-of-type{
+  list-style: none;      /* no bullets */
+  margin: 12px 0 16px 0; /* tight spacing */
+  padding: 0;
+  width: 120px;          /* left column width */
+}
+
+/* vertical list, tight lines, red links */
+body > ul:first-of-type li{ margin: 0 0 6px 0; }
+
+body > ul:first-of-type a{
+  display: block;              /* each link on its own line */
+  text-decoration: underline;
+  color: #CC1C0D;
+  padding: 0;                  /* no extra padding per spec */
+}
+
+/* Headings on all pages */
+h1, h2, h3{
+  background:#DFE3E6;          /* light grey bar */
+  border:1px solid #929CA4;     /* dark grey border */
+  border-radius:6px;
+  padding-left:10px;
+  line-height:1.6em;
+  margin:12px 0 10px;           
+}
+
+/* use all required colors */
+h1,h2 { color:#CC1C0D; }            /* red */
+
+h3{ color:#333; }               /* normal text color */
+
+/* Links everywhere are red; underline on hover for clarity */
+a{ color:#CC1C0D; }
+
+a:hover{ text-decoration:underline; }
+
+/* One rule applied to multiple targets */
+h1, h2, h3, body > ul:first-of-type a { text-transform:none; }
+
+/* ---------- Icon + title alignment (Home & Solutions) ---------- */
+p img:first-child{             /* icon at start of a paragraph */
+  float:left;
+  margin:0 10px 0 0;           /* gap on the right of the icon */
+  vertical-align:top;
+}
+
+/* keep list content from wrapping beside a floated icon, when present */
+p:has(> img:first-child) + ul{ clear:both; }
+
+/* ABOUT US */
+
+h2 + section:not(.pricing),
+h2 + section:not(.pricing) ~ section:not(.pricing){
+  background: transparent;   /* no tile */
+  border: 0;                 /* no border box */
+  border-radius: 0;
+  padding: 0 0 16px 0;       /* a little space under each bio */
+  margin: 16px 0;
+}
+
+/* Headshot */
+section:not(.pricing) > img {
+  float: left;
+  width: 80px;            /* horizontal size  */
+  height: 100px;          /* vertical size */
+  object-fit: cover;      /* crop nicely inside the box */
+  border-radius: 50%;     /* 50% on a non-square box = ELLIPSE */
+  border: 3px solid #CC1C0D; /* red outline */
+  margin: 0 14px 8px 0;
+}
+
+/* Paragraph spacing within each bio */
+h2 + section:not(.pricing) > p,
+h2 + section:not(.pricing) ~ section:not(.pricing) > p{
+  margin: 0 0 8px 0;
+}
+
+/* Contain the float so each bio wraps its own image cleanly */
+h2 + section:not(.pricing)::after,
+h2 + section:not(.pricing) ~ section:not(.pricing)::after{
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* PRICING GRID */
+.pricing{
+  margin-top:10px;
+  overflow:hidden;                 /* contain floats */
+}
+
+.pricing > div{
+  float:left;
+  width:23.5%;
+  margin-right:2%;
+  box-sizing:border-box;
+
+  background:#fff;
+  border:1px solid #DFE3E6;        /* tile border */
+  border-radius:8px;
+  padding:12px 12px 14px;
+  text-align:center;               /* center everything inside */
+}
+.pricing > div:last-child{ margin-right:0; }
+
+.pricing img{ display:block; margin:6px auto 8px; }
+
+.pricing h3{
+  background:none;
+  border:none;
+  border-radius:0;
+  padding-top:12px;
+  margin:0 -12px 8px;
+  color:#333;
+  line-height:1.4em;
+  font-weight:700;                
+}
+
+.pricing > div:nth-child(1) h3{
+  border-top:6px solid #CC1C0D;    /* red */
+  margin:0 -12px 16px;
+  padding-top:12px;
+}
+.pricing > div:nth-child(2) h3{
+  border-top:6px solid #37A4A4;    /* teal */
+  margin:0 -12px 16px;
+  padding-top:12px;
+}
+.pricing > div:nth-child(3) h3{
+  border-top:6px solid #685288;    /* purple */
+  margin:0 -12px 16px;
+  padding-top:12px;
+}
+
+.pricing > div:nth-child(4) h3:first-of-type{
+  font-weight: 400;               /* not bold */
+  margin: 12px -12px 12px;        /* top 12px, L/R -12px, bottom 12px */
+  padding: 0 0 12px 0;
+  border-bottom: 6px solid #000;  /* black rule */
+}
+
+.pricing > div:nth-child(4) h3:last-of-type{
+  font-weight: 700;               /* bold price */
+  margin: 0 -12px 16px;           /* bottom gap (~one line) */
+  padding-top: 12px;
+}
+
+.pricing p{ margin:8px 0 0; line-height:1.9em; text-align:center; }
+
+/* solutions */
+
+body > ul:first-of-type > li > ul {
+  list-style: none;       /* no bullets for the sub-nav */
+  margin: 4px 0 8px 14px; /* slight indent/spacing */
+  padding: 0;
+}
+
+body > ul:first-of-type > li > ul a {
+  font-weight: none;       
+  text-decoration: underline;
+  color: #CC1C0D;
+}
+
+/* Bold the subsection headings within the content area */
+h2#top ~ p[id^="v"] {
+  font-weight: 700;
+  margin: 12px 0 6px;
+}
+
+
+
+
+
+
+
+
